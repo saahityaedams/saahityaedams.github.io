@@ -1,0 +1,10 @@
+/* Light pastel yellow background for code blocks (fenced, highlighted, or plain). */
+.highlight,
+.post pre {
+    background-color: #FFF9DB !important;
+}
+
+.highlight pre,
+.post pre code {
+    background-color: transparent !important;
+}

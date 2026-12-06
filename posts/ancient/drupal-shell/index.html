@@ -32,6 +32,8 @@ Solution PHP CLI has an settings option auto_prepend_file which can be used to r
 <link href='https://fonts.googleapis.com/css?family=Playfair+Display:700' rel='stylesheet' type='text/css'>
 	<link rel="stylesheet" type="text/css" media="screen" href="https://saahityaedams.github.io/css/normalize.css" />
 	<link rel="stylesheet" type="text/css" media="screen" href="https://saahityaedams.github.io/css/main.css" />
+		<link rel="stylesheet" type="text/css" href="https://saahityaedams.github.io/css/custom.css" />
+	
 
         <link id="dark-scheme" rel="stylesheet" type="text/css" href="https://saahityaedams.github.io/css/dark.css" />
 
@@ -97,18 +99,18 @@ Solution PHP CLI has an settings option auto_prepend_file which can be used to r
 <p>For debugging drupal 7 code, there is no packaged shell like django or ROR and we must start a normal PHP interactive shell and then initialize and bootstrap the DRUPAL installation in the shell. This involves searching and copying the 4 lines of drupal initialization and bootstrapping code from the project and pasting it in the PHP shell before doing any Drupal debugging work.</p>
 <h2 id="solution">Solution</h2>
 <p>PHP CLI has an settings option <code>auto_prepend_file</code> which can be used to run some initialization code before running the PHP interactive shell with <code>php -a</code>. So running</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>php -a -d auto_prepend_file<span style="color:#f92672">=</span>/Users/&lt;user-name&gt;/drupal-init.php
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>php -a -d <span style="color:#b8860b">auto_prepend_file</span><span style="color:#666">=</span>/Users/&lt;user-name&gt;/drupal-init.php
 </span></span></code></pre></div><p>with <code>drupal-init.php</code> having</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#f92672">&lt;?</span><span style="color:#a6e22e">php</span>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#666">&lt;?</span>php
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">define</span> ( <span style="color:#e6db74">&#39;DRUPAL_ROOT&#39;</span>, <span style="color:#e6db74">&#39;&lt;project-location&gt;&#39;</span> );
-</span></span><span style="display:flex;"><span>$_SERVER [<span style="color:#e6db74">&#39;REMOTE_ADDR&#39;</span>] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;localhost&#34;</span>; <span style="color:#75715e">// Necessary if running from command line
-</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">require_once</span> <span style="color:#a6e22e">DRUPAL_ROOT</span> <span style="color:#f92672">.</span> <span style="color:#e6db74">&#39;/includes/bootstrap.inc&#39;</span>;
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">drupal_bootstrap</span> ( <span style="color:#a6e22e">DRUPAL_BOOTSTRAP_FULL</span> );
+</span></span><span style="display:flex;"><span>define ( <span style="color:#b44">&#39;DRUPAL_ROOT&#39;</span>, <span style="color:#b44">&#39;&lt;project-location&gt;&#39;</span> );
+</span></span><span style="display:flex;"><span><span style="color:#b8860b">$_SERVER</span> [<span style="color:#b44">&#39;REMOTE_ADDR&#39;</span>] <span style="color:#666">=</span> <span style="color:#b44">&#34;localhost&#34;</span>; <span style="color:#080;font-style:italic">// Necessary if running from command line
+</span></span></span><span style="display:flex;"><span><span style="color:#a2f;font-weight:bold">require_once</span> DRUPAL_ROOT <span style="color:#666">.</span> <span style="color:#b44">&#39;/includes/bootstrap.inc&#39;</span>;
+</span></span><span style="display:flex;"><span>drupal_bootstrap ( DRUPAL_BOOTSTRAP_FULL );
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">echo</span> <span style="color:#e6db74">&#34;A Simple Drupal 7 shell</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#a2f;font-weight:bold">echo</span> <span style="color:#b44">&#34;A Simple Drupal 7 shell</span><span style="color:#b62;font-weight:bold">\n</span><span style="color:#b44">&#34;</span>;
 </span></span></code></pre></div><p>Starts a shell were you can start debugging drupal 7 code right away. You can also put the slightly longer PHP command in the terminal shell config(<code>.bashrc</code>, <code>.zshrc</code>) as an alias like</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>alias drupal-shell<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;php -a -d auto_prepend_file=/Users/&lt;user-name&gt;/drupal-init.php&#34;</span>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#a2f">alias</span> drupal-shell<span style="color:#666">=</span><span style="color:#b44">&#34;php -a -d auto_prepend_file=/Users/&lt;user-name&gt;/drupal-init.php&#34;</span>
 </span></span></code></pre></div><p>So you can start the drupal shell with just <code>drupal-shell</code> in the terminal.</p>
 
 			</div>

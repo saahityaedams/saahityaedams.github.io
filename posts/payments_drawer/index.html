@@ -7,17 +7,17 @@
 	<meta name="description" content="Saahitya Edamadaka&#39;s blog: notes on backend engineering, payments, AWS and AI tooling.">
 	
 	<meta itemprop="name" content="Just a lot of stuff about payments">
-	<meta itemprop="description" content="Ledgers For broadly scoped payments systems, ledgers (basically double entry book keeping) will often be source of truth in your system. 10/10 IMHO. It’s a really a good way to get into thinking of how accounting and accountants work. Good resources https://www.moderntreasury.com/journal/accounting-for-developers-part-i https://www.moderntreasury.com/journal/accounting-for-developers-part-ii https://www.moderntreasury.com/journal/accounting-for-developers-part-iii https://martin.kleppmann.com/2011/03/07/accounting-for-computer-scientists.html Safety Be very paranoid when building payments systems Locking TODO
+	<meta itemprop="description" content="Ledgers For broadly scoped payments systems, ledgers (basically double entry book keeping) will often be source of truth in your system. 10/10 IMHO. It’s a really a good way to get into thinking of how accounting and accountants work. Good resources https://www.moderntreasury.com/journal/accounting-for-developers-part-i https://martin.kleppmann.com/2011/03/07/accounting-for-computer-scientists.html Stripe’s ledger: https://stripe.dev/blog/ledger-stripe-system-for-tracking-and-validating-money-movement Safety Be very paranoid when building payments systems Locking TODO
 You have optimistic locking and pessimistic locking Operational Review TODO
 Idempotency keys TODO
 Reconciliation Reconciliation at a high level to me is verifying data (at aggregate or txn level) against other systems or reality you interact with. Especially important when settlement is not instant and feedback loop is delayed. Good philosophy is start from being paranoid and not believing transaction data in your database blindly. Reconciliations gives you confidence to trust your data. Inherently involves operational muscle in org. Needs someone to be responsible and reconcile every week. Ideally that person automates some parts of the recon but does spot checks as well interesting reads https://stripe.com/in/resources/more/accounting-reconciliation-101#types-of-accounting-reconciliation https://stripe.com/in/resources/more/payment-reconciliation-101 Payment Rails (or networks) TODO">
 	<meta itemprop="datePublished" content="2026-09-01T00:00:00+00:00">
 	<meta itemprop="dateModified" content="2026-09-01T00:00:00+00:00">
-	<meta itemprop="wordCount" content="237">
+	<meta itemprop="wordCount" content="284">
 	<meta itemprop="keywords" content="Work"><meta property="og:url" content="https://saahityaedams.github.io/posts/payments_drawer/">
 	<meta property="og:site_name" content="saahityaedams">
 	<meta property="og:title" content="Just a lot of stuff about payments">
-	<meta property="og:description" content="Ledgers For broadly scoped payments systems, ledgers (basically double entry book keeping) will often be source of truth in your system. 10/10 IMHO. It’s a really a good way to get into thinking of how accounting and accountants work. Good resources https://www.moderntreasury.com/journal/accounting-for-developers-part-i https://www.moderntreasury.com/journal/accounting-for-developers-part-ii https://www.moderntreasury.com/journal/accounting-for-developers-part-iii https://martin.kleppmann.com/2011/03/07/accounting-for-computer-scientists.html Safety Be very paranoid when building payments systems Locking TODO
+	<meta property="og:description" content="Ledgers For broadly scoped payments systems, ledgers (basically double entry book keeping) will often be source of truth in your system. 10/10 IMHO. It’s a really a good way to get into thinking of how accounting and accountants work. Good resources https://www.moderntreasury.com/journal/accounting-for-developers-part-i https://martin.kleppmann.com/2011/03/07/accounting-for-computer-scientists.html Stripe’s ledger: https://stripe.dev/blog/ledger-stripe-system-for-tracking-and-validating-money-movement Safety Be very paranoid when building payments systems Locking TODO
 You have optimistic locking and pessimistic locking Operational Review TODO
 Idempotency keys TODO
 Reconciliation Reconciliation at a high level to me is verifying data (at aggregate or txn level) against other systems or reality you interact with. Especially important when settlement is not instant and feedback loop is delayed. Good philosophy is start from being paranoid and not believing transaction data in your database blindly. Reconciliations gives you confidence to trust your data. Inherently involves operational muscle in org. Needs someone to be responsible and reconcile every week. Ideally that person automates some parts of the recon but does spot checks as well interesting reads https://stripe.com/in/resources/more/accounting-reconciliation-101#types-of-accounting-reconciliation https://stripe.com/in/resources/more/payment-reconciliation-101 Payment Rails (or networks) TODO">
@@ -30,13 +30,15 @@ Reconciliation Reconciliation at a high level to me is verifying data (at aggreg
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Just a lot of stuff about payments">
-	<meta name="twitter:description" content="Ledgers For broadly scoped payments systems, ledgers (basically double entry book keeping) will often be source of truth in your system. 10/10 IMHO. It’s a really a good way to get into thinking of how accounting and accountants work. Good resources https://www.moderntreasury.com/journal/accounting-for-developers-part-i https://www.moderntreasury.com/journal/accounting-for-developers-part-ii https://www.moderntreasury.com/journal/accounting-for-developers-part-iii https://martin.kleppmann.com/2011/03/07/accounting-for-computer-scientists.html Safety Be very paranoid when building payments systems Locking TODO
+	<meta name="twitter:description" content="Ledgers For broadly scoped payments systems, ledgers (basically double entry book keeping) will often be source of truth in your system. 10/10 IMHO. It’s a really a good way to get into thinking of how accounting and accountants work. Good resources https://www.moderntreasury.com/journal/accounting-for-developers-part-i https://martin.kleppmann.com/2011/03/07/accounting-for-computer-scientists.html Stripe’s ledger: https://stripe.dev/blog/ledger-stripe-system-for-tracking-and-validating-money-movement Safety Be very paranoid when building payments systems Locking TODO
 You have optimistic locking and pessimistic locking Operational Review TODO
 Idempotency keys TODO
 Reconciliation Reconciliation at a high level to me is verifying data (at aggregate or txn level) against other systems or reality you interact with. Especially important when settlement is not instant and feedback loop is delayed. Good philosophy is start from being paranoid and not believing transaction data in your database blindly. Reconciliations gives you confidence to trust your data. Inherently involves operational muscle in org. Needs someone to be responsible and reconcile every week. Ideally that person automates some parts of the recon but does spot checks as well interesting reads https://stripe.com/in/resources/more/accounting-reconciliation-101#types-of-accounting-reconciliation https://stripe.com/in/resources/more/payment-reconciliation-101 Payment Rails (or networks) TODO">
 <link href='https://fonts.googleapis.com/css?family=Playfair+Display:700' rel='stylesheet' type='text/css'>
 	<link rel="stylesheet" type="text/css" media="screen" href="https://saahityaedams.github.io/css/normalize.css" />
 	<link rel="stylesheet" type="text/css" media="screen" href="https://saahityaedams.github.io/css/main.css" />
+		<link rel="stylesheet" type="text/css" href="https://saahityaedams.github.io/css/custom.css" />
+	
 
         <link id="dark-scheme" rel="stylesheet" type="text/css" href="https://saahityaedams.github.io/css/dark.css" />
 
@@ -105,9 +107,8 @@ Reconciliation Reconciliation at a high level to me is verifying data (at aggreg
 <li>Good resources
 <ul>
 <li><a href="https://www.moderntreasury.com/journal/accounting-for-developers-part-i">https://www.moderntreasury.com/journal/accounting-for-developers-part-i</a></li>
-<li><a href="https://www.moderntreasury.com/journal/accounting-for-developers-part-ii">https://www.moderntreasury.com/journal/accounting-for-developers-part-ii</a></li>
-<li><a href="https://www.moderntreasury.com/journal/accounting-for-developers-part-iii">https://www.moderntreasury.com/journal/accounting-for-developers-part-iii</a></li>
 <li><a href="https://martin.kleppmann.com/2011/03/07/accounting-for-computer-scientists.html">https://martin.kleppmann.com/2011/03/07/accounting-for-computer-scientists.html</a></li>
+<li>Stripe&rsquo;s ledger: <a href="https://stripe.dev/blog/ledger-stripe-system-for-tracking-and-validating-money-movement">https://stripe.dev/blog/ledger-stripe-system-for-tracking-and-validating-money-movement</a></li>
 </ul>
 </li>
 </ul>
@@ -134,7 +135,6 @@ Reconciliation Reconciliation at a high level to me is verifying data (at aggreg
 <ul>
 <li><a href="https://stripe.com/in/resources/more/accounting-reconciliation-101#types-of-accounting-reconciliation">https://stripe.com/in/resources/more/accounting-reconciliation-101#types-of-accounting-reconciliation</a></li>
 <li><a href="https://stripe.com/in/resources/more/payment-reconciliation-101">https://stripe.com/in/resources/more/payment-reconciliation-101</a></li>
-<li></li>
 </ul>
 </li>
 </ul>
@@ -143,13 +143,27 @@ Reconciliation Reconciliation at a high level to me is verifying data (at aggreg
 <ul>
 <li>ACH</li>
 <li>UPI</li>
-<li>Cards</li>
+<li>Cards
+<ul>
 <li><a href="https://tautology.town/2026/06/01/card-networks.html">https://tautology.town/2026/06/01/card-networks.html</a></li>
+</ul>
+</li>
+<li>Real time / settlement
+<ul>
+<li>Real-Time Payments work better on weekdays: <a href="https://text-incubation.com/Real-Time+Payments+work+better+on+weekdays">https://text-incubation.com/Real-Time+Payments+work+better+on+weekdays</a></li>
+</ul>
+</li>
 </ul>
 <h2 id="stablecoins">Stablecoins</h2>
 <p>TODO</p>
 <ul>
 <li>x402, tempo</li>
+<li>interesting reads
+<ul>
+<li>Anatomy of a USDT: <a href="https://gaplab.me/stablecoin/usdt">https://gaplab.me/stablecoin/usdt</a></li>
+<li>Agentic payments, the happy path is solved, what about the rest: <a href="https://www.thepaintedstork.com/p/94-agentic-identity-commerce-payments">https://www.thepaintedstork.com/p/94-agentic-identity-commerce-payments</a></li>
+</ul>
+</li>
 </ul>
 <h2 id="indian-regs">Indian Regs</h2>
 <p>TODO</p>
@@ -159,8 +173,20 @@ Reconciliation Reconciliation at a high level to me is verifying data (at aggreg
 <li>TPAP extremely hard to get</li>
 <li>PPI people don&rsquo;t know what the fuck to build with it.</li>
 <li>FEMA</li>
+<li>interesting reads
+<ul>
+<li>RBI reshapes the PPI framework: <a href="https://www.ikigailaw.com/article/676/rbi-reshapes-the-prepaid-payment-instrument-framework">https://www.ikigailaw.com/article/676/rbi-reshapes-the-prepaid-payment-instrument-framework</a></li>
+</ul>
+</li>
 </ul>
 <h2 id="gift-cards">Gift Cards</h2>
+<ul>
+<li>interesting reads
+<ul>
+<li>The gift card accountability sink: <a href="https://www.bitsaboutmoney.com/archive/gift-card-accountability-sink/">https://www.bitsaboutmoney.com/archive/gift-card-accountability-sink/</a></li>
+</ul>
+</li>
+</ul>
 <h2 id="misc">Misc</h2>
 <ul>
 <li>interesting reads
